@@ -1,10 +1,10 @@
 {
-  "updated": "2026-11-28T02:27:25Z",
+  "updated": "2026-11-29T02:24:14Z",
   "node": "24.22.2",
   "codex": "codex-cli 0.172.0",
   "claude": "2.1.332 (Claude Code)",
   "gemini": "0.71.1",
-  "agy": "1.5.18",
+  "agy": "1.5.19",
   "opencode": "opencode v2.4.2",
   "copilot": "GitHub Copilot CLI 1.0.117.",
   "pi": "1.7.0",
