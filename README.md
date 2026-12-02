@@ -28,16 +28,16 @@ All tools track their latest release: every build installs the newest version.
 |------|---------|
 | node | 24.22.2 |
 | codex | codex-cli 0.172.0 |
-| claude | 2.1.333 (Claude Code) |
+| claude | 2.1.334 (Claude Code) |
 | gemini | 0.71.1 |
-| agy | 1.5.20 |
+| agy | 1.5.21 |
 | opencode | opencode v2.4.3 |
-| copilot | GitHub Copilot CLI 1.0.117. |
+| copilot | GitHub Copilot CLI 1.0.118. |
 | pi | 1.7.0 |
 | sg | ast-grep 0.51.3 |
 | yq | yq (https://github.com/mikefarah/yq/) version v4.54.3 |
 | gh | gh version 2.106.0 (2026-11-25) |
-| glab | glab 1.133.0 (093bdd1b8) |
+| glab | glab 1.134.0 (589b73a5b) |
 | kubectl | Client Version: v1.37.3 |
 | stern | version: 1.35.0 |
 | rg | ripgrep 15.2.0 |
@@ -45,7 +45,7 @@ All tools track their latest release: every build installs the newest version.
 | jq | jq-1.8.2 |
 | shellcheck | 0.11.0 |
 
-_Last updated: 2026-12-01T02:36:16Z_
+_Last updated: 2026-12-02T02:31:03Z_
 <!-- versions-end -->
 
 Versions are from the Ubuntu image and are updated automatically after each published build.
