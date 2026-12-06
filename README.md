@@ -30,7 +30,7 @@ All tools track their latest release: every build installs the newest version.
 | codex | codex-cli 0.174.0 |
 | claude | 2.1.337 (Claude Code) |
 | gemini | 0.72.0 |
-| agy | 1.5.24 |
+| agy | 1.5.25 |
 | opencode | opencode v2.4.5 |
 | copilot | GitHub Copilot CLI 1.0.121. |
 | pi | 1.8.0 |
@@ -45,7 +45,7 @@ All tools track their latest release: every build installs the newest version.
 | jq | jq-1.8.2 |
 | shellcheck | 0.11.0 |
 
-_Last updated: 2026-12-05T02:24:42Z_
+_Last updated: 2026-12-06T02:35:15Z_
 <!-- versions-end -->
 
 Versions are from the Ubuntu image and are updated automatically after each published build.
