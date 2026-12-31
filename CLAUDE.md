@@ -19,7 +19,7 @@ Three Dockerfiles share the same multi-stage structure (`builder` + runtime):
 
 - **`Dockerfile`** (Ubuntu rolling): uses `apt-get` for system packages; ripgrep, fd-find, and shellcheck come from Ubuntu repos
 - **`Dockerfile.ubi`** (UBI 9): uses `dnf` for system packages; ripgrep, fd, and shellcheck are downloaded from GitHub releases since they are not in UBI repos
-- **`Dockerfile.alpine`** (Alpine, musl libc): uses `apk`; Node.js, ripgrep, fd, shellcheck, gh and ast-grep come from Alpine repos (upstream Node.js and ast-grep builds are glibc-only), OpenCode uses its `-musl` release binary, and `USE_BUILTIN_RIPGREP=0` makes Claude Code use the system ripgrep
+- **`Dockerfile.alpine`** (Alpine, musl libc): uses `apk`; Node.js, ripgrep, fd, shellcheck, gh and ast-grep come from Alpine repos (upstream Node.js and ast-grep builds are glibc-only), OpenCode uses its `-musl` release binary, and `USE_BUILTIN_RIPGREP=0` makes Claude Code use the system ripgrep. `agy` is not installed, as its installer rejects musl. Copilot CLI is pinned to 1.0.122 because later releases crash on arm64 musl
 
 Ubuntu and UBI install Node.js 24.22.2 from official binary tarballs to handle `linux/amd64` and `linux/arm64` via `TARGETARCH`. All other tools (ast-grep, yq, glab, kubectl, stern, opencode) are fetched from GitHub/GitLab releases identically in all variants.
 

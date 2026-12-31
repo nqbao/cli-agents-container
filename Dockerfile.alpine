@@ -1,6 +1,7 @@
 # syntax=docker/dockerfile:1
 # Multi-stage Dockerfile for AI Tools on Alpine Linux (musl libc)
-# Packages: @openai/codex, @anthropic-ai/claude-code, @google/gemini-cli, opencode, @github/copilot, @earendil-works/pi-coding-agent, antigravity-cli
+# Packages: @openai/codex, @anthropic-ai/claude-code, @google/gemini-cli, opencode, @github/copilot, @earendil-works/pi-coding-agent
+# Antigravity CLI (agy) is not included: it requires glibc
 # Platform: linux/amd64, linux/arm64
 
 FROM alpine:latest AS builder
@@ -84,10 +85,11 @@ RUN TARGETARCH_VAL=$([ "$TARGETARCH" = "amd64" ] && echo "amd64" || echo "arm64"
     chmod +x /usr/local/bin/stern
 
 # Install npm-based AI tools globally
+# Copilot is pinned: 1.0.123 and later abort (SIGABRT) on arm64 musl
 RUN npm install -g \
     @openai/codex \
     @google/gemini-cli \
-    @github/copilot \
+    @github/copilot@1.0.122 \
     @earendil-works/pi-coding-agent && \
     npm cache clean --force
 
@@ -96,12 +98,6 @@ RUN curl -fsSL https://claude.ai/install.sh | bash && \
     cp /root/.local/bin/claude /usr/local/bin/claude && \
     chmod +x /usr/local/bin/claude && \
     claude --version
-
-# Install Antigravity CLI (agy, successor to Gemini CLI) via official install script
-RUN curl -fsSL https://antigravity.google/cli/install.sh | bash && \
-    cp /root/.local/bin/agy /usr/local/bin/agy && \
-    chmod +x /usr/local/bin/agy && \
-    agy --version
 
 # Install OpenCode 2.x+ from GitHub releases (musl binary, highest stable tag)
 RUN if [ "$TARGETARCH" = "amd64" ]; then \
@@ -134,7 +130,6 @@ RUN TARGETARCH_VAL=$([ "$TARGETARCH" = "amd64" ] && echo "amd64" || echo "arm64"
 RUN codex --version && \
     claude --version && \
     gemini --version && \
-    agy --version && \
     opencode --version && \
     paco version && \
     copilot --version && \
@@ -194,7 +189,7 @@ WORKDIR /user
 
 # Add labels for GitHub Container Registry
 LABEL org.opencontainers.image.source="https://github.com/nqbao/cli-agents-container"
-LABEL org.opencontainers.image.description="Alpine-based multi-arch image with AI coding assistants (Codex, Claude Code, Gemini CLI, Antigravity CLI, OpenCode, Pi) and other developer tools"
+LABEL org.opencontainers.image.description="Alpine-based multi-arch image with AI coding assistants (Codex, Claude Code, Gemini CLI, OpenCode, Pi) and other developer tools"
 LABEL org.opencontainers.image.licenses="MIT"
 
 # Default command

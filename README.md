@@ -10,7 +10,7 @@ Daily-built, multi-arch Docker images with popular AI coding agents and Kubernet
 |---------|------|----------------|
 | `claude` | [Claude Code](https://github.com/anthropics/claude-code) | Official install script |
 | `codex` | [OpenAI Codex CLI](https://github.com/openai/codex) | npm `@openai/codex` |
-| `agy` | [Antigravity CLI](https://antigravity.google/) (Google's successor to Gemini CLI) | Official install script |
+| `agy` | [Antigravity CLI](https://antigravity.google/) (Google's successor to Gemini CLI) | Official install script (not on Alpine) |
 | `gemini` | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | npm `@google/gemini-cli` |
 | `copilot` | [GitHub Copilot CLI](https://github.com/github/copilot-cli) | npm `@github/copilot` |
 | `opencode` | [OpenCode](https://github.com/anomalyco/opencode) | GitHub release |
@@ -19,7 +19,7 @@ Daily-built, multi-arch Docker images with popular AI coding agents and Kubernet
 
 **Developer and cluster tools:** Node.js 24 (with npm/npx; on Alpine, the version Alpine packages), `git`, `gh`, `glab`, `kubectl`, `stern`, `yq`, `jq`, `ripgrep` (`rg`), `fd`, `ast-grep` (`sg`), `shellcheck`, `make`, `curl`.
 
-All tools track their latest release: every build installs the newest version.
+All tools track their latest release: every build installs the newest version. The exception is `copilot` on Alpine, pinned to 1.0.122 because later releases crash on arm64.
 
 ## Current Versions
 
@@ -56,7 +56,7 @@ Versions are from the Ubuntu image and are updated automatically after each publ
 |-----|------|-----------------|-------|
 | `:latest`, `:ubuntu` | Ubuntu (rolling) | `apt-get` | General-purpose default |
 | `:latest-ubi`, `:ubi` | [Red Hat UBI 9](https://catalog.redhat.com/software/base-images) | `dnf` | RHEL-compatible, for OpenShift / enterprise environments |
-| `:latest-alpine`, `:alpine` | Alpine Linux | `apk` | musl-based; Node.js comes from Alpine packages |
+| `:latest-alpine`, `:alpine` | Alpine Linux | `apk` | musl-based; Node.js comes from Alpine packages; no `agy` (requires glibc) |
 
 Each build is also tagged with its commit, e.g. `:main-<sha>`, `:main-<sha>-ubi`, `:main-<sha>-alpine`.
 
