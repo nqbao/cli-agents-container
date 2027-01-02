@@ -45,7 +45,7 @@ All tools track their latest release: every build installs the newest version. T
 | jq | jq-1.8.2 |
 | shellcheck | 0.11.0 |
 
-_Last updated: 2027-01-01T02:25:25Z_
+_Last updated: 2027-01-02T02:28:23Z_
 <!-- versions-end -->
 
 Versions are from the Ubuntu image and are updated automatically after each published build.
